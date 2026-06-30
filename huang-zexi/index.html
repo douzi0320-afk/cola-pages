@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>黄泽茜 — AI 产业政策研究 · 智库咨询</title>
+<style>
+  :root {
+    --bg: #fafbfc;
+    --bg-alt: #f0f2f7;
+    --card: #ffffff;
+    --text: #1a1a2e;
+    --muted: #5f6b7a;
+    --accent: #b8860b;
+    --accent-light: #fef3c7;
+    --accent-glow: rgba(184,134,11,0.15);
+    --navy: #0f1729;
+    --navy-mid: #1a2744;
+    --navy-light: #243456;
+    --border: #e2e6ed;
+    --border-light: #eef0f4;
+    --tag-bg: #eef1f9;
+    --tag-text: #2d3a6e;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+    --shadow: 0 2px 12px rgba(0,0,0,0.06);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.08);
+    --radius: 14px;
+    --radius-sm: 8px;
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ---- Nav ---- */
+  .nav {
+    position: fixed; top:0; left:0; right:0; z-index:1000;
+    background: rgba(255,255,255,0.82);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border-bottom: 1px solid transparent;
+    transition: all var(--transition);
+  }
+  .nav.scrolled { border-color: var(--border); box-shadow: var(--shadow-sm); }
+  .nav-inner {
+    max-width: 960px; margin:0 auto; padding:0 2rem;
+    display:flex; justify-content:space-between; align-items:center;
+    height: 60px;
+  }
+  .nav-logo { font-weight:800; font-size:1.05rem; color:var(--navy); letter-spacing:-0.01em; }
+  .nav-links { display:flex; gap:1.8rem; list-style:none; }
+  .nav-links a {
+    text-decoration:none; color:var(--muted); font-size:0.88rem; font-weight:500;
+    position:relative; padding:0.25rem 0; transition:color var(--transition);
+  }
+  .nav-links a::after {
+    content:''; position:absolute; bottom:-2px; left:0; width:0; height:2px;
+    background:var(--accent); border-radius:2px; transition:width var(--transition);
+  }
+  .nav-links a:hover, .nav-links a.active { color:var(--navy); }
+  .nav-links a:hover::after, .nav-links a.active::after { width:100%; }
+
+  /* ---- Container ---- */
+  .container { max-width: 960px; margin:0 auto; padding:0 2rem; }
+
+  /* ---- Hero ---- */
+  .hero {
+    min-height: 100vh; display:flex; align-items:center; justify-content:center;
+    position:relative; overflow:hidden;
+    background: linear-gradient(170deg, var(--navy) 0%, var(--navy-mid) 40%, var(--navy-light) 100%);
+    text-align:center; padding:2rem;
+  }
+  .hero::before {
+    content:''; position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 30%, rgba(184,134,11,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 70%, rgba(100,140,200,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 20% 20%, rgba(184,134,11,0.06) 0%, transparent 50%);
+  }
+  .hero-particles {
+    position:absolute; inset:0; pointer-events:none;
+  }
+  .hero-particle {
+    position:absolute; border-radius:50%;
+    background:rgba(255,255,255,0.04);
+    animation: float 20s infinite ease-in-out;
+  }
+  @keyframes float {
+    0%,100% { transform:translateY(0) translateX(0); }
+    25% { transform:translateY(-30px) translateX(15px); }
+    50% { transform:translateY(-10px) translateX(-10px); }
+    75% { transform:translateY(-40px) translateX(5px); }
+  }
+  .hero-content { position:relative; z-index:2; }
+  .hero h1 {
+    font-size:2.8rem; font-weight:800; color:#ffffff;
+    letter-spacing:0.03em; margin-bottom:0.4rem;
+  }
+  .hero .tagline {
+    font-size:1.15rem; color:rgba(255,255,255,0.65); font-weight:400;
+    margin-bottom:1.8rem;
+  }
+  .hero-badges {
+    display:flex; gap:0.6rem; justify-content:center; flex-wrap:wrap;
+  }
+  .hero-badges .badge {
+    background:rgba(255,255,255,0.08); color:rgba(255,255,255,0.8);
+    border:1px solid rgba(255,255,255,0.12);
+    padding:0.4rem 1rem; border-radius:20px;
+    font-size:0.85rem; font-weight:500;
+    backdrop-filter: blur(4px);
+    transition: all var(--transition);
+  }
+  .hero-badges .badge:hover {
+    background:rgba(255,255,255,0.14); border-color:rgba(255,255,255,0.25);
+  }
+  .hero-scroll {
+    position:absolute; bottom:2rem; left:50%; transform:translateX(-50%);
+    color:rgba(255,255,255,0.3); font-size:0.85rem;
+    display:flex; flex-direction:column; align-items:center; gap:0.3rem;
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce {
+    0%,100% { transform:translateX(-50%) translateY(0); }
+    50% { transform:translateX(-50%) translateY(8px); }
+  }
+
+  /* ---- Section ---- */
+  .section { padding:5rem 0; }
+  .section-alt { background:var(--bg-alt); }
+  .section-divider {
+    width:60px; height:3px; background:var(--accent); border-radius:2px;
+    margin-bottom:1rem; opacity:0.6;
+  }
+  .section-header {
+    margin-bottom:2.5rem;
+  }
+  .section-label {
+    font-size:0.8rem; font-weight:700; text-transform:uppercase;
+    letter-spacing:0.15em; color:var(--accent); margin-bottom:0.5rem;
+  }
+  .section-title {
+    font-size:2rem; font-weight:800; color:var(--navy);
+    letter-spacing:-0.01em;
+  }
+  .section-sub {
+    font-size:1rem; color:var(--muted); margin-top:0.5rem; max-width:560px;
+  }
+
+  /* ---- About ---- */
+  .about-grid {
+    display:grid; grid-template-columns:1fr 1fr; gap:2rem;
+    align-items:start;
+  }
+  .about-text {
+    font-size:1.02rem; color:var(--text); line-height:1.9;
+  }
+  .about-text strong { color:var(--navy); }
+  .stats-grid {
+    display:grid; grid-template-columns:1fr 1fr; gap:1rem;
+  }
+  .stat-card {
+    background:var(--card); border-radius:var(--radius);
+    padding:1.5rem; text-align:center;
+    border:1px solid var(--border); transition:all var(--transition);
+  }
+  .stat-card:hover {
+    box-shadow:var(--shadow-lg); transform:translateY(-2px);
+  }
+  .stat-num {
+    font-size:2rem; font-weight:800; color:var(--accent);
+    line-height:1.2;
+  }
+  .stat-label {
+    font-size:0.85rem; color:var(--muted); margin-top:0.3rem;
+  }
+
+  /* ---- Timeline ---- */
+  .timeline { position:relative; padding-left:2rem; }
+  .timeline::before {
+    content:''; position:absolute; left:6px; top:0; bottom:0;
+    width:2px; background:var(--border);
+  }
+  .timeline-item { position:relative; margin-bottom:1.5rem; }
+  .timeline-item:last-child { margin-bottom:0; }
+  .timeline-dot {
+    position:absolute; left:-2rem; top:0.55rem;
+    width:14px; height:14px; border-radius:50%;
+    background:var(--accent); border:3px solid var(--bg);
+    box-shadow:0 0 0 3px var(--accent-light);
+    z-index:2;
+  }
+  .section-alt .timeline-dot { border-color:var(--bg-alt); }
+
+  .card {
+    background:var(--card); border-radius:var(--radius);
+    padding:1.5rem 1.8rem;
+    border:1px solid var(--border);
+    box-shadow:var(--shadow-sm);
+    transition:all var(--transition);
+  }
+  .card:hover { box-shadow:var(--shadow); transform:translateY(-1px); }
+  .card-header {
+    display:flex; justify-content:space-between; align-items:flex-start;
+    flex-wrap:wrap; gap:0.4rem; margin-bottom:0.7rem;
+  }
+  .card-title { font-weight:700; font-size:1.05rem; color:var(--navy); }
+  .card-sub { font-size:0.88rem; color:var(--muted); }
+  .card-date {
+    font-size:0.82rem; color:var(--accent); font-weight:600;
+    white-space:nowrap; background:var(--accent-light);
+    padding:0.2rem 0.7rem; border-radius:12px;
+  }
+  .card-body { font-size:0.94rem; color:var(--text); }
+  .card-body ul { padding-left:1.2rem; }
+  .card-body li { margin-bottom:0.35rem; }
+  .card-body li strong { color:var(--navy); }
+
+  .card-tags { display:flex; gap:0.4rem; margin-top:0.8rem; flex-wrap:wrap; }
+  .card-tag {
+    font-size:0.75rem; padding:0.2rem 0.6rem;
+    background:var(--tag-bg); color:var(--tag-text);
+    border-radius:4px; font-weight:500;
+  }
+
+  /* ---- Skills ---- */
+  .skills-wrap {
+    display:grid; grid-template-columns:1fr 1fr; gap:2rem;
+  }
+  .skill-group-label {
+    font-size:0.85rem; font-weight:700; color:var(--muted);
+    text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem;
+  }
+  .skill-bar-item { margin-bottom:1rem; }
+  .skill-bar-info {
+    display:flex; justify-content:space-between;
+    font-size:0.9rem; font-weight:600; margin-bottom:0.3rem;
+  }
+  .skill-bar-track {
+    height:6px; background:var(--border-light); border-radius:3px; overflow:hidden;
+  }
+  .skill-bar-fill {
+    height:100%; background:linear-gradient(90deg, var(--accent), #d4a017);
+    border-radius:3px; transition:width 1.5s cubic-bezier(0.4,0,0.2,1);
+  }
+  .tags { display:flex; flex-wrap:wrap; gap:0.5rem; }
+  .tag {
+    background:var(--tag-bg); color:var(--tag-text);
+    padding:0.5rem 1rem; border-radius:var(--radius-sm);
+    font-size:0.88rem; font-weight:500;
+    transition:all var(--transition);
+  }
+  .tag:hover { background:#dde3f5; transform:translateY(-1px); }
+
+  /* ---- Contact ---- */
+  .contact-grid {
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:1rem;
+  }
+  .contact-card {
+    background:var(--card); border-radius:var(--radius);
+    padding:1.5rem; text-align:center;
+    border:1px solid var(--border);
+    transition:all var(--transition);
+  }
+  .contact-card:hover { box-shadow:var(--shadow); }
+  .contact-icon {
+    font-size:1.8rem; margin-bottom:0.5rem;
+  }
+  .contact-label { font-size:0.8rem; color:var(--muted); font-weight:500; }
+  .contact-value { font-size:0.95rem; color:var(--navy); font-weight:600; margin-top:0.2rem; word-break:break-all; }
+
+  /* ---- CTA Banner ---- */
+  .cta-banner {
+    background:linear-gradient(135deg, var(--navy), var(--navy-mid));
+    border-radius:var(--radius); padding:2.5rem 2rem; text-align:center;
+    position:relative; overflow:hidden;
+  }
+  .cta-banner::before {
+    content:''; position:absolute; inset:0;
+    background:radial-gradient(ellipse 80% 50% at 50% 0%, var(--accent-glow) 0%, transparent 60%);
+  }
+  .cta-banner h3 {
+    font-size:1.5rem; color:#fff; position:relative; margin-bottom:0.5rem;
+  }
+  .cta-banner p { color:rgba(255,255,255,0.6); position:relative; margin-bottom:1.5rem; }
+  .cta-btn {
+    display:inline-block; position:relative;
+    background:var(--accent); color:#fff; font-weight:700;
+    padding:0.7rem 2rem; border-radius:8px; text-decoration:none;
+    font-size:0.95rem; transition:all var(--transition);
+  }
+  .cta-btn:hover { background:#9a6f0a; transform:translateY(-1px); box-shadow:0 4px 20px var(--accent-glow); }
+
+  /* ---- Footer ---- */
+  footer {
+    background:var(--navy); color:rgba(255,255,255,0.5);
+    text-align:center; padding:2.5rem 2rem; font-size:0.85rem;
+  }
+  footer span { color:rgba(255,255,255,0.3); }
+
+  /* ---- Animations ---- */
+  .reveal {
+    opacity:0; transform:translateY(24px);
+  }
+  .reveal.run {
+    animation: revealIn 0.65s cubic-bezier(0.4,0,0.2,1) forwards;
+  }
+  @keyframes revealIn {
+    to { opacity:1; transform:translateY(0); }
+  }
+
+  /* ---- Responsive ---- */
+  @media (max-width: 768px) {
+    .hero h1 { font-size:2rem; }
+    .about-grid { grid-template-columns:1fr; }
+    .skills-wrap { grid-template-columns:1fr; }
+    .contact-grid { grid-template-columns:1fr; }
+    .nav-links { gap:1rem; }
+    .nav-links a { font-size:0.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <span class="nav-logo">黄泽茜</span>
+    <ul class="nav-links">
+      <li><a href="#about" class="active">关于</a></li>
+      <li><a href="#education">教育</a></li>
+      <li><a href="#experience">经历</a></li>
+      <li><a href="#projects">项目</a></li>
+      <li><a href="#skills">技能</a></li>
+      <li><a href="#contact">联系</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero" id="hero">
+  <div class="hero-particles">
+    <div class="hero-particle" style="width:200px;height:200px;top:10%;left:5%;animation-delay:0s;animation-duration:18s;"></div>
+    <div class="hero-particle" style="width:140px;height:140px;top:50%;right:8%;animation-delay:-5s;animation-duration:22s;"></div>
+    <div class="hero-particle" style="width:100px;height:100px;bottom:20%;left:15%;animation-delay:-10s;animation-duration:16s;"></div>
+    <div class="hero-particle" style="width:80px;height:80px;top:30%;right:25%;animation-delay:-3s;animation-duration:20s;"></div>
+  </div>
+  <div class="hero-content">
+    <h1>黄泽茜</h1>
+    <p class="tagline">AI 产业政策研究 · 智库咨询 · 科技战略规划</p>
+    <div class="hero-badges">
+      <span class="badge">AGI 产业规划</span>
+      <span class="badge">AIGC 政策制定</span>
+      <span class="badge">决策咨询</span>
+      <span class="badge">中国人民大学硕士</span>
+    </div>
+  </div>
+  <div class="hero-scroll">↓ 了解更多</div>
+</header>
+
+<!-- About -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-divider"></div>
+      <div class="section-label">About</div>
+      <h2 class="section-title">关于我</h2>
+      <p class="section-sub">在技术与政策的交汇处，为 AI 产业寻找最优的公共路径。</p>
+    </div>
+    <div class="about-grid reveal">
+      <div class="about-text">
+        你好，我是黄泽茜。<strong>中国人民大学公共管理本硕</strong>，专注于 AI 及前沿科技领域的产业政策研究与决策咨询。<br><br>
+        我曾参与编制北京市未来产业"十五五"规划中通用人工智能领域章节，主导昌平区 AIGC 产业三年行动计划研究，带队走访 20 余家 AI 企业，从技术一线理解产业痛点，从政策层面寻找解决路径。<br><br>
+        我也在政府部门深度从事过政策研究与课题管理工作——起草校审 10 万余字政策文件，推动 52 项调研课题结项。我熟悉从实地调研、数据分析到政策建议、成果汇报的完整链路。<br><br>
+        我相信好的产业政策不是凭空写出来的——它来自对技术趋势的持续跟踪、对企业真实困境的倾听，以及对公共价值的判断与平衡。
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num">2+</div>
+          <div class="stat-label">年政策研究经验</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">10w+</div>
+          <div class="stat-label">字政策文件撰写</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">20+</div>
+          <div class="stat-label">家 AI 企业调研</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">52</div>
+          <div class="stat-label">项课题管理结项</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Education -->
+<section class="section section-alt" id="education">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-divider"></div>
+      <div class="section-label">Education</div>
+      <h2 class="section-title">教育背景</h2>
+    </div>
+    <div class="timeline reveal">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">中国人民大学</div>
+              <div class="card-sub">城乡发展与规划 · 管理学硕士</div>
+            </div>
+            <div class="card-date">2021 – 2023</div>
+          </div>
+          <div class="card-body">
+            <ul>
+              <li><strong>政策研究方法论</strong> — 系统掌握政策研究与社会调查方法，担任国家自然科学基金委青年项目研究助理</li>
+              <li><strong>定量分析能力</strong> — 熟练运用 SPSS、ArcGIS 完成空间数据与统计建模</li>
+            </ul>
+          </div>
+          <div class="card-tags">
+            <span class="card-tag">公共政策</span>
+            <span class="card-tag">社会调查</span>
+            <span class="card-tag">定量研究</span>
+          </div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">中国人民大学</div>
+              <div class="card-sub">城市管理 · 管理学学士</div>
+            </div>
+            <div class="card-date">2017 – 2021</div>
+          </div>
+          <div class="card-body">
+            <ul>
+              <li>专业排名前 15%，获<strong>学习优秀奖学金</strong></li>
+              <li><strong>校级三好学生</strong>、<strong>校级优秀毕业生</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section class="section" id="experience">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-divider"></div>
+      <div class="section-label">Experience</div>
+      <h2 class="section-title">工作经历</h2>
+    </div>
+    <div class="timeline reveal">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">北京世通咨询公司</div>
+              <div class="card-sub">中级项目经理（智库研究） · 北京海淀</div>
+            </div>
+            <div class="card-date">2025.07 – 2026.03</div>
+          </div>
+          <div class="card-body">
+            <ul>
+              <li><strong>AGI 产业规划与决策咨询</strong> — 参与编制北京市"十五五"未来产业规划，独立负责通用人工智能领域章节，深度研究国家及北京市 AI 与智能体政策体系，成果纳入市级战略规划</li>
+              <li><strong>AIGC 产业政策研究</strong> — 主导昌平区 AIGC 产业三年行动计划，带队走访 20+ AI 智能体企业、组织 4 场政企座谈会，搭建涵盖算力补贴、场景开放的政策支持体系，完成 2 版方案迭代</li>
+              <li><strong>跨领域智库产出</strong> — 独立完成北京国动办专项课题报告，参与密云区/顺义区"十五五"规划编制，撰写北京市住建委政策建议报告</li>
+            </ul>
+          </div>
+          <div class="card-tags">
+            <span class="card-tag">AI 产业规划</span>
+            <span class="card-tag">政策研究</span>
+            <span class="card-tag">决策咨询</span>
+            <span class="card-tag">政府对接</span>
+          </div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">许昌市委组织部</div>
+              <div class="card-sub">政策研究室人员 · 河南许昌</div>
+            </div>
+            <div class="card-date">2024.06 – 2025.05</div>
+          </div>
+          <div class="card-body">
+            <ul>
+              <li><strong>课题研究与项目管理</strong> — 组织全市党建研究课题调研，推动 52 项课题按期结项，3 项成果纳入省级资源库；协调 20+ 单位完成 5 场市级会议筹备</li>
+              <li><strong>政策文件撰写</strong> — 起草校审 10 万余字政策文件、领导讲话等综合文字材料；主编市级内刊 6 期，审编 200+ 稿件</li>
+            </ul>
+          </div>
+          <div class="card-tags">
+            <span class="card-tag">课题管理</span>
+            <span class="card-tag">公文写作</span>
+            <span class="card-tag">调研组织</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section class="section section-alt" id="projects">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-divider"></div>
+      <div class="section-label">Projects</div>
+      <h2 class="section-title">项目经历</h2>
+    </div>
+    <div class="timeline reveal">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">昌平区 AIGC 产业发展行动计划编制</div>
+            <div class="card-date">2025.11 – 2026.03</div>
+          </div>
+          <div class="card-body">
+            <ul>
+              <li>实地走访昌平 AI 加速中心等园区 20+ AI 智能体企业，开展 4 场政企座谈，摸排技术能力、落地难点与政策诉求</li>
+              <li>规划 AIGC+视听、文旅、教育等发展赛道，设计算力补贴等支持政策，完成 2 版方案迭代优化</li>
+              <li>产出产业调研报告，为区域人工智能产业布局提供决策依据</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">生物安全与新能源技术应用场景与实施路径研究</div>
+            <div class="card-date">2025.07 – 2025.12</div>
+          </div>
+          <div class="card-body">
+            <ul>
+              <li>识别新兴技术在国防动员领域的落地场景，组织专家座谈与长春、哈尔滨实地调研</li>
+              <li>完成 2 份课题研究报告及 7 份配套材料，按时高质量交付</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section class="section" id="skills">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-divider"></div>
+      <div class="section-label">Skills</div>
+      <h2 class="section-title">专业技能</h2>
+    </div>
+    <div class="skills-wrap reveal">
+      <div>
+        <div class="skill-group-label">核心能力</div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-info"><span>政策研究与分析</span><span>90%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:0" data-width="90%"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-info"><span>产业调研与访谈</span><span>85%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:0" data-width="85%"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-info"><span>报告撰写与公文</span><span>92%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:0" data-width="92%"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-info"><span>项目管理</span><span>80%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:0" data-width="80%"></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-label">工具与语言</div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-info"><span>SPSS / 统计分析</span><span>75%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:0" data-width="75%"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-info"><span>ArcGIS / 空间分析</span><span>70%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:0" data-width="70%"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-info"><span>英语 (CET-6)</span><span>80%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:0" data-width="80%"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-info"><span>Office 套件</span><span>90%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:0" data-width="90%"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="tags reveal" style="margin-top:2rem;">
+      <span class="tag">AGI / AIGC 领域专精</span>
+      <span class="tag">课题调研</span>
+      <span class="tag">政企对接</span>
+      <span class="tag">数据分析</span>
+      <span class="tag">决策咨询</span>
+      <span class="tag">跨领域研究</span>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="section section-alt" id="contact">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-divider"></div>
+      <div class="section-label">Contact</div>
+      <h2 class="section-title">联系我</h2>
+      <p class="section-sub">目前在寻找杭州或成都的 AI 产业政策研究 / 智库咨询方向机会，期待交流。</p>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-card">
+        <div class="contact-icon">📧</div>
+        <div class="contact-label">邮箱</div>
+        <div class="contact-value">hzd202505@163.com</div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📱</div>
+        <div class="contact-label">电话</div>
+        <div class="contact-value">18836169127</div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📍</div>
+        <div class="contact-label">意向城市</div>
+        <div class="contact-value">杭州 / 成都</div>
+      </div>
+    </div>
+    <div class="cta-banner reveal" style="margin-top:2.5rem;">
+      <h3>寻找 AI × 政策的下一个可能性</h3>
+      <p>如果你正在寻找一位懂技术趋势、能写政策、会做调研的研究者——我们聊聊。</p>
+      <a href="mailto:hzd202505@163.com" class="cta-btn">发送邮件</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 黄泽茜 <span>|</span> 用心做好每一次研究与判断</p>
+</footer>
+
+<script>
+  // Reveal animations with IntersectionObserver + CSS animation
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('run');
+        // Animate skill bars
+        entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+          bar.style.width = bar.dataset.width;
+        });
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  // Delay observer setup to ensure paint
+  setTimeout(() => {
+    reveals.forEach(el => observer.observe(el));
+  }, 100);
+
+  // Nav scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Scroll spy
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+</script>
+
+</body>
+</html>
